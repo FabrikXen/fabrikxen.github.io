@@ -1,6 +1,15 @@
 [
   {
     "date": "2025",
+    "caption": "Earth outfit.",
+    "folder": "2025_earth-outfit",
+    "media": [
+      "1_outfit.jpg",
+      "2_back.jpg"
+    ]
+  },
+  {
+    "date": "2025",
     "caption": "Koya Belharra live at Earth Groove! Shirt and trousers painted with their lyrics.\nMerch for the gig, painted with their songs: Late Bloomers, Smile, Stay Negative and Comet.",
     "folder": "2025_koya-belharra-gig",
     "media": [
