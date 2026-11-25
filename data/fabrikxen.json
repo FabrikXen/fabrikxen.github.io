@@ -9,19 +9,19 @@
   },
   {
     "date": "2025",
-    "caption": "On fire.",
-    "folder": "2025_on-fire-dancing",
-    "media": [
-      "1_dancing.jpg",
-      "2_dancing.jpg"
-    ]
-  },
-  {
-    "date": "2025",
     "caption": "Spiral boobs and face.",
     "folder": "2025_spiral-boobs-and-face",
     "media": [
       "1_outfit.jpg"
+    ]
+  },
+  {
+    "date": "2025",
+    "caption": "Spiral hoodie.",
+    "folder": "2025_spiral-hoodie",
+    "media": [
+      "1_back.jpg",
+      "2_side.jpg"
     ]
   },
   {
@@ -48,11 +48,11 @@
   },
   {
     "date": "2025",
-    "caption": "Spiral hoodie.",
-    "folder": "2025_spiral-hoodie",
+    "caption": "On fire.",
+    "folder": "2025_on-fire-dancing",
     "media": [
-      "1_back.jpg",
-      "2_side.jpg"
+      "1_dancing.jpg",
+      "2_dancing.jpg"
     ]
   },
   {
