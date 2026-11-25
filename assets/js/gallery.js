@@ -201,8 +201,9 @@ function renderFeed(posts, lightbox) {
   root.append(grid);
 }
 
-// "2024-08-07" -> "7 August 2024"
+// "2024-08-07" -> "7 August 2024"; a year on its own ("2025") stays as it is
 function formatDate(isoDate) {
+  if (/^\d{4}$/.test(isoDate)) return isoDate;
   return new Date(`${isoDate}T12:00:00`).toLocaleDateString("en-GB", {
     day: "numeric", month: "long", year: "numeric",
   });
