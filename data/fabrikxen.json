@@ -1,6 +1,15 @@
 [
   {
     "date": "2025",
+    "caption": "Spiral hoodie.",
+    "folder": "2025_spiral-hoodie",
+    "media": [
+      "1_back.jpg",
+      "2_side.jpg"
+    ]
+  },
+  {
+    "date": "2025",
     "caption": "Flame trousers.",
     "folder": "2025_flame-trousers",
     "media": [
