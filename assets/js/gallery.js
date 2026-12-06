@@ -1,7 +1,8 @@
-// Builds the Archive, single work and FabrikXen pages from the JSON files in
-// data/. Archive tiles link to a page per work (work.html?id=…); FabrikXen
-// posts and a work's photos open in a lightbox with swipeable photos and videos.
-// A page opts in with e.g. <div data-gallery="archive"></div>, "work" or "fabrikxen".
+// Builds the Archive, single work and FabrikXen pages, and the newest work on
+// the home page, from the JSON files in data/. Archive tiles link to a page per
+// work (work.html?id=…); FabrikXen posts and a work's photos open in a lightbox
+// with swipeable photos and videos.
+// A page opts in with e.g. <div data-gallery="archive"></div>, "work", "fabrikxen" or "latest".
 
 const root = document.querySelector("[data-gallery]");
 
@@ -10,7 +11,7 @@ if (root) {
   const lightbox = createLightbox();
 
   const file = kind === "fabrikxen" ? "data/fabrikxen.json" : "data/archive.json";
-  const render = { archive: renderArchive, work: renderWork, fabrikxen: renderFeed }[kind];
+  const render = { archive: renderArchive, work: renderWork, fabrikxen: renderFeed, latest: renderLatest }[kind];
 
   fetch(file)
     .then((response) => {
@@ -140,6 +141,30 @@ function renderWork(works, lightbox) {
   article.append(nav);
 
   root.replaceChildren(article);
+}
+
+// ---------- Home page: the newest work, the first one on the archive page ----------
+
+function renderLatest(works) {
+  const work = sortWorks(works)[0];
+  if (!work) return;
+
+  const link = el("a", "featured");
+  link.href = `work.html?id=${workId(work)}`;
+  link.append(el("span", "featured__label", "Recent work"));
+  link.append(el("span", "featured__title", work.title));
+  // e.g. "Charcoal. Caracas, Venezuela, July 2026"
+  const place = [work.location, workDate(work)].filter(Boolean).join(", ");
+  link.append(el("span", "featured__text", [work.medium, place].filter(Boolean).join(". ")));
+
+  const img = el("img", "featured__img");
+  img.alt = work.medium ? `${work.medium}: ${work.title}` : work.title;
+  const photo = workPhotos(work)[0];
+  if (photo) img.src = photo;
+  else if (work.vimeo) vimeoThumbnail(work.vimeo).then((url) => (img.src = url)).catch(() => img.remove());
+  link.append(img);
+
+  root.replaceChildren(link);
 }
 
 function workLink(work, before = "", after = "") {

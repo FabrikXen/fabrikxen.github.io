@@ -39,29 +39,39 @@ Mind the commas: every entry except the last one ends with `},`.
 
 ## New work in the archive (artwork or film)
 
+Easiest: drop the PNGs into `assets/img/archive/` and ask Claude to add them
+in the same style as the other works. By hand:
+
 1. Make a folder: `assets/img/archive/<year>_<title>/`
-   (lowercase, dashes, e.g. `2024_blue-waves`) and put the photos in it,
-   named with their date and a name, e.g. `2024-05-12_blue-waves.jpg`.
-2. Add an entry anywhere in `data/archive.json`:
+   (lowercase, underscores, e.g. `2024_blue_waves`) and put the photos in it
+   as JPGs (1600px, see above), named date, name, number, in the order you
+   want them: `2024-05-12_blue-waves_1.jpg`, `2024-05-12_blue-waves_2.jpg`, …
+   (one photo with only a month: `2024-05_blue-waves.jpg`).
+2. Add an entry at the **top** of `data/archive.json`:
 
 ```json
   {
     "title": "Blue Waves",
     "year": 2024,
     "month": 5,
-    "folder": "2024_blue-waves",
+    "folder": "2024_blue_waves",
     "medium": "Acrylic on canvas",
     "size": "60 × 80 cm",
     "location": "Caracas, Venezuela",
     "description": "One or two sentences.",
     "availability": "Available",
-    "photos": ["2024-05-12_blue-waves.jpg", "2024-05-12_blue-waves-detail.jpg"]
+    "photos": ["2024-05-12_blue-waves_1.jpg", "2024-05-12_blue-waves_2.jpg"]
   },
 ```
 
 The page sorts works by year, then by month (newest first); works without a
 month come after those with one, in the order of the file. `"month"` is
 optional (1 = January … 12 = December). Leave any other field as `""` to hide it.
+
+**The newest work also becomes the home page**: its first photo, title,
+medium, location and date. So adding a work changes the home page by itself.
+"Newest" is the first work on the archive page: latest year and month; with
+the same month, the one higher up in `data/archive.json`.
 
 The first photo is the one in the grid; all photos show on the work's own page
 (`work.html?id=blue-waves`, made from the title automatically). Two works with
@@ -85,12 +95,10 @@ The tile uses Vimeo's thumbnail. To pick your own still, add
 `"folder": "2022_amoeba"` and `"photos": ["still.jpg"]`. A single photo on a
 film is only used as the still; it isn't shown again on the film's page.
 
-## Home page (featured work or poster)
+## Home page
 
-The home page shows one thing. To swap it, edit the "Featured" block in
-`index.html`: the link, the image, its description and the two lines of text.
-The steps are in the comment above the block. A recent work can use its photo
-from `assets/img/archive/`; for a poster, create `assets/img/home/` and put it there.
+The home page shows the newest work in the archive and changes by itself
+when you add one (see above). There is nothing to edit.
 
 ## Header and footer
 

@@ -8,6 +8,7 @@
   <title>Xenia von Planta</title>
   <meta name="description" content="Xenia von Planta — art archive and FabrikXen hand-painted trousers.">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/gallery.js" defer></script>
 </head>
 <body>
 
@@ -25,19 +26,9 @@
   <main>
     <h1 class="visually-hidden">Xenia von Planta</h1>
 
-    <!-- ===== Featured: the one thing shown on the home page =====
-         To swap it (a new work, an exhibition poster…), change:
-           1. href  – where clicking goes, e.g. work.html?id=amoeba or a link to the exhibition
-           2. src   – the image: a work's photo in assets/img/archive/…, or a poster (create a folder assets/img/home/ for it)
-           3. alt   – a short description of the image
-           4. the title and the line of text above the image
-    -->
-    <a class="featured" href="work.html?id=adriano-la-guaira">
-      <span class="featured__label">Recent work</span>
-      <span class="featured__title">Adriano, La Guaira</span>
-      <span class="featured__text">Charcoal. Caracas, Venezuela, July 2026</span>
-      <img class="featured__img" src="assets/img/archive/2026_adriano-la-guaira/2026-07_adriano-la-guaira.jpg" alt="Charcoal drawing Adriano, La Guaira">
-    </a>
+    <!-- Filled in by gallery.js: the newest work in data/archive.json
+         (the first one on the archive page). It changes by itself when you add a work. -->
+    <div data-gallery="latest"></div>
   </main>
 
   <footer class="site-footer" id="contact">
